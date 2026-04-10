@@ -1,0 +1,337 @@
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --common:    #b0b8c1;
+    --uncommon:  #1b5e20;
+    --rare:      #0d2b6e;
+    --epic:      #6a0dad;
+    --legendary: #f5c518;
+    --mythic:    #c0392b;
+    --bg:        #0b0c10;
+    --surface:   #13151c;
+    --border:    #1e2130;
+    --text:      #dde1ec;
+    --muted:     #5a6075;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.18) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 65%, rgba(255,255,255,.12) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,.15) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 45%, rgba(255,255,255,.10) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,.14) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,.08) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 40%, rgba(255,255,255,.12) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 70%, rgba(255,255,255,.09) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #e8dfc8;
+    text-shadow: 0 0 40px rgba(245,197,24,.18);
+    margin-bottom: .4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitle {
+    font-size: .78rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* CARD */
+  .card-wrap {
+    position: relative;
+    z-index: 1;
+    width: 260px;
+    height: 340px;
+    margin-bottom: 2.4rem;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .4s, box-shadow .4s;
+  }
+
+  .card-glow {
+    position: absolute;
+    inset: -40px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .5s;
+    pointer-events: none;
+  }
+
+  .rarity-icon {
+    font-size: 4rem;
+    line-height: 1;
+    transform: scale(0);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .rarity-label {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .35s .1s, transform .35s .1s;
+  }
+
+  .rarity-chance {
+    font-size: .75rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .35s .2s;
+  }
+
+  .card.revealed .rarity-icon  { transform: scale(1); }
+  .card.revealed .rarity-label { opacity: 1; transform: translateY(0); }
+  .card.revealed .rarity-chance{ opacity: 1; }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -60%;
+    width: 40%;
+    height: 300%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,.04), transparent);
+    animation: shimmer 4s linear infinite;
+  }
+  @keyframes shimmer { to { transform: translateX(420px); } }
+
+  @keyframes pulse-card {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.035); }
+  }
+  .card.rolling { animation: pulse-card .35s ease-in-out infinite; }
+
+  /* rarity data-attr driven theming */
+  .card[data-rarity="common"]    { --rc: var(--common);    }
+  .card[data-rarity="uncommon"]  { --rc: var(--uncommon);  }
+  .card[data-rarity="rare"]      { --rc: var(--rare);      }
+  .card[data-rarity="epic"]      { --rc: var(--epic);      }
+  .card[data-rarity="legendary"] { --rc: var(--legendary); }
+  .card[data-rarity="mythic"]    { --rc: var(--mythic);    }
+
+  .card[data-rarity] {
+    border-color: var(--rc);
+    box-shadow: 0 0 30px -6px var(--rc), inset 0 0 60px -30px var(--rc);
+  }
+  .card[data-rarity] .card-glow {
+    background: radial-gradient(ellipse, var(--rc) 0%, transparent 70%);
+    opacity: .13;
+  }
+  .card[data-rarity] .rarity-label { color: var(--rc); }
+  .card[data-rarity] .rarity-icon  { filter: drop-shadow(0 0 10px var(--rc)); }
+
+  /* ROLL BUTTON */
+  .roll-btn {
+    position: relative;
+    z-index: 1;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #e8dfc8;
+    background: transparent;
+    border: 1.5px solid #3a3520;
+    border-radius: 8px;
+    padding: .85rem 3.2rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color .3s, color .3s, transform .1s;
+    margin-bottom: 3rem;
+  }
+  .roll-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,197,24,.13), rgba(106,13,173,.08));
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .roll-btn:hover { border-color: #f5c518; color: #f5c518; }
+  .roll-btn:hover::before { opacity: 1; }
+  .roll-btn:active { transform: scale(.97); }
+  .roll-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* ODDS GRID */
+  .section {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 2.8rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: .68rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .odds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .odds-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .6rem .85rem .6rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+  .odds-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--oc);
+    border-radius: 3px 0 0 3px;
+  }
+  .odds-item .o-name {
+    font-family: 'Cinzel', serif;
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--oc);
+  }
+  .odds-item .o-pct {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .odds-item .o-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .odds-item .o-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--oc);
+    opacity: .65;
+  }
+
+  /* HISTORY */
+  .clear-btn {
+    font-family: 'Lato', sans-serif;
+    font-size: .63rem;
+    letter-spacing: .1em;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .clear-btn:hover { color: var(--mythic); }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .history-entry {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--hc);
+    border-radius: 8px;
+    padding: .5rem .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: slide-in .25s ease;
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .h-left { display: flex; align-items: center; gap: .6rem; }
+  .h-icon { font-size: 1.1rem; }
+  .h-name {
+    font-family: 'Cinzel', serif;
+    font-size: .73rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--hc);
+  }
+  .h-num {
+    font-size: .68rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .empty-msg {
+    font-size: .8rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 1.5rem;
+    letter-spacing: .1em;
+    font-style: italic;
+  }

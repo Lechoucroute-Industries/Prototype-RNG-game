@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rarity Roller</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Rarity Roller</h1>
+<p class="subtitle">Fate decides everything</p>
+
+<div class="card-wrap">
+  <div class="card" id="card">
+    <div class="card-glow"></div>
+    <div class="rarity-icon" id="cardIcon">✦</div>
+    <div class="rarity-label" id="cardLabel">—</div>
+    <div class="rarity-chance" id="cardChance"></div>
+  </div>
+</div>
+
+<button class="roll-btn" id="rollBtn" onclick="roll()">Roll</button>
+
+<div class="section">
+  <div class="section-title">Odds</div>
+  <div class="odds-grid" id="oddsGrid"></div>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <span>Roll History</span>
+    <button class="clear-btn" onclick="clearHistory()">Clear</button>
+  </div>
+  <div class="history-list" id="historyList">
+    <div class="empty-msg" id="emptyMsg">No rolls yet — press Roll to begin</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
